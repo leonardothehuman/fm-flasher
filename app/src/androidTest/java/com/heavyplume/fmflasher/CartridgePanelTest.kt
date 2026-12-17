@@ -58,6 +58,19 @@ class CartridgePanelTest {
         for (entry in Action.entries) ui.onNodeWithText(entry.label).assertIsNotEnabled()
     }
 
+    @Test fun privacyPolicyIsAvailableWithoutUsb() {
+        ui.setContent {
+            FlashMastaTheme {
+                CartridgeScaffold(null, ALL, false, {}, {}) {}
+            }
+        }
+        ui.onNodeWithContentDescription("Open cartridge menu").performClick()
+        ui.onNodeWithText("Privacy policy").performScrollTo().performClick()
+        ui.onNodeWithText("Information the app handles").assertIsDisplayed()
+        ui.onNodeWithText("Close").performClick()
+        ui.onNodeWithText("Information the app handles").assertDoesNotExist()
+    }
+
     @Test fun selectSecondSlotAndRequestFlash() {
         val cart = Cartridge(listOf(chip(0), chip(1)), true)
         val slot = mutableIntStateOf(ALL)

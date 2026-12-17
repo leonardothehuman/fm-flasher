@@ -6,6 +6,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -41,7 +42,21 @@ fun FlashMastaScreen(model: FlashViewModel, run: (Action) -> Unit) {
                         ConnectionPrompt()
                     } else {
                         key(device.deviceId, model.slot) {
-                            DeviceDetails(model, device.label, device.integrated, run)
+                            DeviceDetails(device.label, model.firmware) {
+                                val cart = model.cart
+                                if (cart == null) {
+                                    Text(model.status, Modifier.fillMaxWidth().padding(vertical = 24.dp),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+                                    if (model.needsPermission) {
+                                        Button(onClick = model::requestPermission, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                                            Text("Allow USB access")
+                                        }
+                                    }
+                                } else {
+                                    CartridgePanel(cart, device.integrated, model.slot, model::chooseSlot, run)
+                                }
+                            }
                         }
                     }
                 }
@@ -62,6 +77,7 @@ internal fun CartridgeScaffold(
 ) {
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
+    var policyOpen by rememberSaveable { mutableStateOf(false) }
     ModalNavigationDrawer(
         drawerState = drawer,
         gesturesEnabled = !locked,
@@ -95,6 +111,17 @@ internal fun CartridgeScaffold(
                             }
                         )
                     }
+                    HorizontalDivider(Modifier.padding(16.dp))
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.privacy_policy)) },
+                        onClick = {
+                            scope.launch {
+                                drawer.close()
+                                policyOpen = true
+                            }
+                        },
+                        contentPadding = PaddingValues(horizontal = 24.dp)
+                    )
                 }
             }
         }
@@ -122,10 +149,11 @@ internal fun CartridgeScaffold(
             Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) { content() }
         }
     }
+    if (policyOpen) PrivacyPolicyDialog { policyOpen = false }
 }
 
 @Composable
-private fun ConnectionPrompt() {
+internal fun ConnectionPrompt() {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -171,7 +199,7 @@ private fun Devices(model: FlashViewModel, modifier: Modifier) {
 }
 
 @Composable
-private fun DeviceDetails(model: FlashViewModel, name: String, integrated: Boolean, run: (Action) -> Unit) {
+internal fun DeviceDetails(name: String, firmware: String, content: @Composable ColumnScope.() -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState())
@@ -180,22 +208,10 @@ private fun DeviceDetails(model: FlashViewModel, name: String, integrated: Boole
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                Text(model.firmware, style = MaterialTheme.typography.labelLarge,
+                Text(firmware, style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            val cart = model.cart
-            if (cart == null) {
-                Text(model.status, Modifier.fillMaxWidth().padding(vertical = 24.dp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
-                if (model.needsPermission) {
-                    Button(onClick = model::requestPermission, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                        Text("Allow USB access")
-                    }
-                }
-            } else {
-                CartridgePanel(cart, integrated, model.slot, model::chooseSlot, run)
-            }
+            content()
         }
     }
 }

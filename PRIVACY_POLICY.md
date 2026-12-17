@@ -42,4 +42,4 @@ If the app's data practices change, this policy will be updated and the date abo
 
 ## Contact
 
-For privacy questions, contact the app's publisher through the contact information provided on the app's distribution page or source repository.
+For privacy questions, email heavyplymesupport@gmail.com.

@@ -1,0 +1,7 @@
+FM Flasher requires no account, credentials, membership, or location access. Open the app and use the top-left menu to view the privacy policy.
+
+To review the main functions, use an Android device with USB host support and connect a Neo Geo USB Flash Masta (20A0:4256) or Neo Geo Link Masta (20A0:4178) via a USB data cable or OTG adapter. If using an external Link Masta, insert a compatible Neo Geo Pocket cartridge. Grant USB access when Android prompts you and tap Refresh if needed.
+
+Open Cartridge Info, choose a slot on a Flash Masta, and select Backup Game Data or Backup Entire Cartridge. Save it in the Android file picker. Select the corresponding Verify action and choose that backup to verify it. Flash ROM requires a supported writable Flash Masta cartridge and a compatible ROM file you have permission to use. Use a test cartridge and back up its contents before confirming any write.
+
+Without compatible USB hardware, the app shows a connection prompt and disables cartridge actions.

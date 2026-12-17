@@ -1,0 +1,13 @@
+FM Flasher lets you work with compatible Neo Geo Pocket and Neo Geo Pocket Color cartridges from an Android phone or tablet. Connect a Neo Geo USB Flash Masta or Neo Geo Link Masta through USB OTG and grant access when prompted.
+
+• Back up an entire cartridge or a game slot to a file you choose.
+• Flash compatible ROM files to supported Flash Masta cartridges and verify the data after writing.
+• Compare cartridge data with an existing ROM backup.
+• Back up, restore, and verify game saves where the connected cartridge supports those operations.
+• View cartridge capacity, game slots, firmware version, and recognized game titles.
+
+The app supports .ngp and .ngc ROM files and .ngf save files. It uses the Android file picker to open files and choose where to save backups. No account is needed.
+
+Requires Android 11 or later, USB host support, a USB data cable or OTG adapter, and compatible hardware. The app does not include games or ROM files.
+
+FM Flasher is an independent utility for compatible hardware.
