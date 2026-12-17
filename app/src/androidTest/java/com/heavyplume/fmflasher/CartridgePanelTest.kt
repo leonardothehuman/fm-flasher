@@ -1,4 +1,4 @@
-package com.leonardothehuman.flashmasta_flasher
+package com.heavyplume.fmflasher
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -34,7 +34,7 @@ class CartridgePanelTest {
                 CartridgeScaffold(cart, 1, false, { refreshed = true }, { action = it }) {}
             }
         }
-        ui.onNodeWithText("Flash Masta").assertIsDisplayed()
+        ui.onNodeWithText("FM Flasher").assertIsDisplayed()
         ui.onNodeWithContentDescription("Refresh").performClick()
         ui.runOnIdle { assertEquals(true, refreshed) }
         ui.onNodeWithContentDescription("Open cartridge menu").performClick()

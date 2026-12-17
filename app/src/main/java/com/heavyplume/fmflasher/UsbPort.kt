@@ -1,4 +1,4 @@
-package com.leonardothehuman.flashmasta_flasher
+package com.heavyplume.fmflasher
 
 import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbDevice

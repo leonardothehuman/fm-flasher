@@ -4,17 +4,17 @@ plugins {
 }
 
 android {
-    namespace = "com.leonardothehuman.flashmasta_flasher"
+    namespace = "com.heavyplume.fmflasher"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.leonardothehuman.flashmasta_flasher"
+        applicationId = "com.heavyplume.fmflasher"
         minSdk = 30
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -1,4 +1,4 @@
-package com.leonardothehuman.flashmasta_flasher
+package com.heavyplume.fmflasher
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

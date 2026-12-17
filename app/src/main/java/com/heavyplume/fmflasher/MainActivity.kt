@@ -1,4 +1,4 @@
-package com.leonardothehuman.flashmasta_flasher
+package com.heavyplume.fmflasher
 
 import android.os.Build
 import android.os.Bundle
@@ -22,6 +22,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -124,7 +125,7 @@ private fun FlashMasta(model: FlashViewModel) {
     model.message?.let { message ->
         AlertDialog(
             onDismissRequest = model::dismiss,
-            title = { Text("Flash Masta") },
+            title = { Text(stringResource(R.string.app_name)) },
             text = { Text(message) },
             confirmButton = { TextButton(onClick = model::dismiss) { Text("OK") } },
         )

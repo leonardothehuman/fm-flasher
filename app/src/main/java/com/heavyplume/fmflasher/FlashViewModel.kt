@@ -1,4 +1,4 @@
-package com.leonardothehuman.flashmasta_flasher
+package com.heavyplume.fmflasher
 
 import android.app.Application
 import android.app.PendingIntent

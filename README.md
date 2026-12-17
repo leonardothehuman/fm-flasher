@@ -1,4 +1,4 @@
-# Flash Masta for Android
+# FM Flasher for Android
 
 An app for Neo Geo Pocket and Neo Geo Pocket Color. It requires Android 11 or later, USB Host, and a USB data cable or OTG adapter. The USB filter recognizes the Neo Geo USB Flash Masta (`20A0:4256`) and Neo Geo Link Masta (`20A0:4178`).
 

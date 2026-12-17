@@ -1,8 +1,8 @@
-# Privacy Policy for Flash Masta for Android
+# Privacy Policy for FM Flasher for Android
 
 Last updated: December 17, 2026
 
-Flash Masta for Android reads and writes compatible Neo Geo Pocket and Neo Geo Pocket Color cartridges through a USB connection. This policy describes the Android application.
+FM Flasher for Android reads and writes compatible Neo Geo Pocket and Neo Geo Pocket Color cartridges through a USB connection. This policy describes the Android application.
 
 ## Information the app handles
 

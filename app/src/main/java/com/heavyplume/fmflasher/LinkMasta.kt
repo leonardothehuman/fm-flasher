@@ -1,4 +1,4 @@
-package com.leonardothehuman.flashmasta_flasher
+package com.heavyplume.fmflasher
 
 // NGP USB protocol and flash commands ported from Flash Masta (7400 Circuits).
 interface PacketPort {

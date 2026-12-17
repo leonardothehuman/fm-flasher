@@ -1,4 +1,4 @@
-package com.leonardothehuman.flashmasta_flasher
+package com.heavyplume.fmflasher
 
 import android.os.PowerManager
 import android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
