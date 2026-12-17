@@ -1,1 +1,1 @@
-Initial Google Play release. Back up, flash, and verify compatible Neo Geo Pocket and Neo Geo Pocket Color cartridges over USB. View the privacy policy from the app menu.
+Initial Google Play release. Back up, flash, and verify compatible Neo Geo Pocket and Neo Geo Pocket Color cartridges over USB. Find the privacy policy, credits, and license in the app menu.

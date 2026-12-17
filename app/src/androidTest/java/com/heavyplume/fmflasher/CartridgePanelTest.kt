@@ -71,6 +71,22 @@ class CartridgePanelTest {
         ui.onNodeWithText("Information the app handles").assertDoesNotExist()
     }
 
+    @Test fun bundledLicenseIsAvailableWithoutUsb() {
+        ui.setContent {
+            FlashMastaTheme {
+                CartridgeScaffold(null, ALL, false, {}, {}) {}
+            }
+        }
+        ui.onNodeWithContentDescription("Open cartridge menu").performClick()
+        ui.onNodeWithText("About & license").performScrollTo().performClick()
+        ui.onNodeWithText("Read full license").performClick()
+        ui.onNodeWithText("GNU General Public License v3").assertIsDisplayed()
+        ui.onNodeWithText("Version 3, 29 June 2007", substring = true).assertIsDisplayed()
+        ui.onNodeWithText("Back").performClick()
+        ui.onNodeWithText("Close").performClick()
+        ui.onNodeWithText("Read full license").assertDoesNotExist()
+    }
+
     @Test fun selectSecondSlotAndRequestFlash() {
         val cart = Cartridge(listOf(chip(0), chip(1)), true)
         val slot = mutableIntStateOf(ALL)

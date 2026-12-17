@@ -26,16 +26,20 @@ An app for Neo Geo Pocket and Neo Geo Pocket Color. It requires Android 11 or la
 
 The app uses the `WAKE_LOCK` permission to keep the CPU active while reading a file and transferring data. The lock is released at the end of each stage, including on cancellation or error. A 30-minute safety limit applies to the CPU lock for each stage. Automatic cartridge detection does not acquire the lock.
 
-Open this folder in Android Studio with SDK 37, or use the wrapper in PowerShell.
+Open the repository root in Android Studio with Android SDK Platform 37.0 and JDK 25. You can also build and run the unit tests and lint with the Gradle Wrapper.
 
 ```powershell
 .\gradlew.bat assembleDebug testDebugUnitTest lintDebug
 ```
 
+On Linux or macOS, use `bash ./gradlew assembleDebug testDebugUnitTest lintDebug`.
+
 The installable file is at `app/build/outputs/apk/debug/app-debug.apk`. The JVM tests in `CartridgeTest.kt` simulate USB packets, chips, and sectors. The Compose tests in `CartridgePanelTest.kt` use simulated data and can be run with `connectedDebugAndroidTest` on a test device. Simulated tests do not establish electrical or firmware compatibility.
 
-## Origin
+See the [contribution guide](CONTRIBUTING.md), [coding-agent instructions](AGENTS.md), and [Google Play submission kit](google-play/README.md).
 
-A Kotlin and Jetpack Compose port of Flash Masta by 7400 Circuits. The protocol and layouts follow `../desktop/src/linkmasta`, `../desktop/src/cartridge`, and `../desktop/src/ui/qt`. The original project's GPLv3 license is available in [LICENSE.txt](app/src/main/assets/LICENSE.txt).
+## License and origin
 
-The local [games.tsv](app/src/main/assets/games.tsv) catalog uses bytes 28 through 35 in hexadecimal, file size in bytes, and title from `../desktop/tools/ngpgames.xml`. When the ID and version match an entry in `ngpcartinfo.xml`, the size is the cartridge capacity. Otherwise, it is the cataloged file size. The first matching header takes precedence.
+FM Flasher is a Kotlin and Jetpack Compose port of [Flash-Masta-Desktop](https://github.com/TheFlav/Flash-Masta-Desktop) by 7400 Circuits. The Android app builds from this repository on its own. See [NOTICE.md](NOTICE.md) for upstream credits and [LICENSE.txt](LICENSE.txt) for the GNU GPLv3 terms. The installed app exposes the license in **About & license** and provides a separate [privacy policy](PRIVACY_POLICY.md).
+
+The bundled [games.tsv](app/src/main/assets/games.tsv) catalog uses bytes 28 through 35 in hexadecimal, file size in bytes, and title from the upstream `tools/ngpgames.xml`. When the ID and version match an entry in `tools/ngpcartinfo.xml`, the size is the cartridge capacity. Otherwise, it is the cataloged file size. The first matching header takes precedence.

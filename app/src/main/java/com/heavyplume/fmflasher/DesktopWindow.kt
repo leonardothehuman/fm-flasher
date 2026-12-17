@@ -78,6 +78,7 @@ internal fun CartridgeScaffold(
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     var policyOpen by rememberSaveable { mutableStateOf(false) }
+    var aboutOpen by rememberSaveable { mutableStateOf(false) }
     ModalNavigationDrawer(
         drawerState = drawer,
         gesturesEnabled = !locked,
@@ -122,6 +123,16 @@ internal fun CartridgeScaffold(
                         },
                         contentPadding = PaddingValues(horizontal = 24.dp)
                     )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.about_and_license)) },
+                        onClick = {
+                            scope.launch {
+                                drawer.close()
+                                aboutOpen = true
+                            }
+                        },
+                        contentPadding = PaddingValues(horizontal = 24.dp)
+                    )
                 }
             }
         }
@@ -150,6 +161,7 @@ internal fun CartridgeScaffold(
         }
     }
     if (policyOpen) PrivacyPolicyDialog { policyOpen = false }
+    if (aboutOpen) AboutDialog { aboutOpen = false }
 }
 
 @Composable

@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FlashMasta_Flasher"
+rootProject.name = "FMFlasher"
 include(":app")
