@@ -1,1 +1,1 @@
-Back up, flash, and verify Neo Geo Pocket cartridges over USB.
+Back up, flash, and verify Neo Geo Pocket flashmasta cartridges over USB.

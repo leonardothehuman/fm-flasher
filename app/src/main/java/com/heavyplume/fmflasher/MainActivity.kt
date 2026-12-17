@@ -115,7 +115,15 @@ private fun FlashMasta(model: FlashViewModel) {
         AlertDialog(
             onDismissRequest = model::dismiss,
             title = { Text(if (request.selection.action.save) "Restore save data?" else "Flash ROM?") },
-            text = { Text(request.description, Modifier.verticalScroll(rememberScrollState())) },
+            text = {
+                Column(
+                    Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(stringResource(R.string.cartridge_write_warning))
+                    Text(request.description)
+                }
+            },
             confirmButton = { TextButton(onClick = model::confirm) {
                 Text(if (request.selection.slot == ALL) "Write to cartridge" else "Write to ${request.selection.target}")
             } },

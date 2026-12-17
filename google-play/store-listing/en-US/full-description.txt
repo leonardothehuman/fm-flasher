@@ -1,4 +1,4 @@
-FM Flasher lets you work with compatible Neo Geo Pocket and Neo Geo Pocket Color cartridges from an Android phone or tablet. Connect a Neo Geo USB Flash Masta or Neo Geo Link Masta through USB OTG and grant access when prompted.
+FM Flasher lets you flash compatible Neo Geo Pocket and Neo Geo Pocket Color cartridges, including flash masta, from an Android phone or tablet. Connect a Neo Geo USB Flash Masta or Neo Geo Link Masta through USB OTG and grant access when prompted.
 
 • Back up an entire cartridge or a game slot to a file you choose.
 • Flash compatible ROM files to supported Flash Masta cartridges and verify the data after writing.
@@ -10,4 +10,6 @@ The app supports .ngp and .ngc ROM files and .ngf save files. It uses the Androi
 
 Requires Android 11 or later, USB host support, a USB data cable or OTG adapter, and compatible hardware. The app does not include games or ROM files.
 
-FM Flasher is an independent utility for compatible hardware.
+FM Flasher is an independent, unofficial utility. Product names are used to identify compatible hardware.
+
+Use FM Flasher at your own risk. Back up your cartridge before writing to it. Writing can result in data loss or damage to the cartridge. The app is provided without warranty under the GNU GPLv3. To the extent permitted by applicable law, the developers are not liable for damages arising from use of the app, including data loss or damage to cartridges or connected hardware.

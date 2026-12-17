@@ -5,6 +5,8 @@
     <string name="license_name">GNU General Public License v3</string>
     <string name="upstream_credit">FM Flasher is an Android port of Flash-Masta-Desktop. The original Neo Geo Pocket code credits Edward Mandy and Daniel Andrus. Copyright © 2015 7400 Circuits.</string>
     <string name="license_summary">You may copy, modify, and redistribute FM Flasher under the GNU GPLv3. The app is provided without warranty as described in the license.</string>
+    <string name="independent_utility">FM Flasher is an independent, unofficial utility.</string>
+    <string name="cartridge_write_warning">Writing can cause data loss or damage to the cartridge. Back up the cartridge before continuing.</string>
     <string name="read_license">Read full license</string>
     <string name="back">Back</string>
     <string name="close">Close</string>

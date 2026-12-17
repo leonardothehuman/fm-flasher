@@ -48,6 +48,7 @@ internal fun AboutDialog(onDismiss: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(stringResource(R.string.upstream_credit))
+                    Text(stringResource(R.string.independent_utility))
                     Text(stringResource(R.string.license_summary))
                 }
             }

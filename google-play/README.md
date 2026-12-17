@@ -1,6 +1,6 @@
 # Publicação do FM Flasher no Google Play
 
-Pacote preparado para `com.heavyplume.fmflasher`, versão `1.8` (`versionCode 9`). A ficha principal está em inglês dos EUA para acompanhar o idioma da interface. A categoria sugerida é **Tools**. O e-mail de suporte fornecido para a ficha é `heavyplymesupport@gmail.com`.
+Pacote preparado para `com.heavyplume.fmflasher`, versão `1.8` (`versionCode 10`). A ficha principal está em inglês dos EUA para acompanhar o idioma da interface. A categoria sugerida é **Tools**. O e-mail de suporte fornecido para a ficha é `heavyplymesupport@gmail.com`.
 
 ## Ficha da loja
 
@@ -10,11 +10,13 @@ Pacote preparado para `com.heavyplume.fmflasher`, versão `1.8` (`versionCode 9`
 | Ícone da loja | [PNG de 512 × 512](graphics/app-icon.png) |
 | Imagem de destaque | [PNG de 1.024 × 500](graphics/feature-graphic.png) |
 | Capturas de celular | [Quatro capturas em ordem sugerida](graphics/phone/) |
+| Capturas de tablet de 7 polegadas | [Quatro capturas de 1.920 × 1.080](graphics/tablet-7-inch/) |
+| Capturas de tablet de 10 polegadas | [Quatro capturas de 2.560 × 1.440](graphics/tablet-10-inch/) |
 | Textos alternativos | [Textos em inglês](store-listing/en-US/image-alt-text.md) |
 | Notas da versão | [Texto em inglês](store-listing/en-US/release-notes.txt) |
 | E-mail de suporte | `heavyplymesupport@gmail.com` |
 
-As capturas foram renderizadas a partir da interface Compose do app em um Android simulado. As telas com cartucho conectado usam dados de demonstração, sem ROMs ou jogos de terceiros. As capturas são de celular. Vídeo promocional e capturas específicas para tablets são complementares. Consulte os [requisitos de imagens do Google Play](https://support.google.com/googleplay/android-developer/answer/9866151) e os [limites de texto e campos da ficha](https://support.google.com/googleplay/android-developer/answer/9859152).
+As capturas foram renderizadas a partir da interface Compose do app em um Android simulado. As telas com cartucho conectado usam dados de demonstração, sem ROMs ou jogos de terceiros. As duas séries de tablet são PNGs sem transparência, em paisagem (16:9). Envie cada série para o respectivo campo em **Main store listing → Graphics**. Consulte os [requisitos de imagens do Google Play](https://support.google.com/googleplay/android-developer/answer/9866151) e os [limites de texto e campos da ficha](https://support.google.com/googleplay/android-developer/answer/9859152).
 
 ## Envio no Play Console
 
