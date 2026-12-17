@@ -1,0 +1,55 @@
+package com.leonardothehuman.flashmasta_flasher
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+class CartridgePanelTest {
+    @get:Rule val ui = createComposeRule()
+
+    private fun chip(index: Int) = Chip(
+        0x98, 0x2f, 0x85, layout(index, 0x2f), "", "TEST", Game("Game ${index + 1}", 2097152)
+    )
+
+    @Test fun selectSecondSlotAndRequestFlash() {
+        val cart = Cartridge(listOf(chip(0), chip(1)), true)
+        val slot = mutableIntStateOf(ALL)
+        var request: Pair<Int, Action>? = null
+        ui.setContent {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                CartridgePanel(cart, true, slot.intValue, { slot.intValue = it }) {
+                    request = slot.intValue to it
+                }
+            }
+        }
+        ui.onNodeWithText("32 Mib").assertExists()
+        ui.onNodeWithText("Backup Save Data").assertIsNotEnabled()
+        ui.onNodeWithText("Cartridge Info").performClick()
+        ui.onNodeWithText("Slot 2 - Game 2").performClick()
+        ui.onNodeWithText("Flash Game Data").performScrollTo().performClick()
+        ui.runOnIdle { assertEquals(1 to Action.FLASH, request) }
+    }
+
+    @Test fun officialCartridgeDisablesRomWrites() {
+        val cart = Cartridge(listOf(chip(0).copy(factory = 0)), false)
+        ui.setContent {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                CartridgePanel(cart, false, ALL, {}, {})
+            }
+        }
+        ui.onNodeWithText("Flash Entire Cartridge").assertIsNotEnabled()
+        ui.onNodeWithText("Backup Save Data").assertIsEnabled()
+        ui.onNodeWithText("Cartridge Info").assertDoesNotExist()
+    }
+}

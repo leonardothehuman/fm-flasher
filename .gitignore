@@ -1,0 +1,26 @@
+# Gradle, Kotlin e Android Studio
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Pacotes gerados
+*.apk
+*.aab
+*.apks
+
+# Chaves e configurações de assinatura
+*.jks
+*.keystore
+keystore.properties
+key.properties
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
