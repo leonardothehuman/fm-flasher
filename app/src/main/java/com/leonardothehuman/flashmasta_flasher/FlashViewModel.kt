@@ -56,8 +56,7 @@ class FlashViewModel(private val app: Application) : AndroidViewModel(app) {
         private set
     var operation by mutableStateOf("")
         private set
-    var picker by mutableStateOf<Selection?>(null)
-        private set
+    private var picker by mutableStateOf<Selection?>(null)
     var cancelled by mutableStateOf(false)
         private set
     private var inspecting = false
@@ -138,13 +137,12 @@ class FlashViewModel(private val app: Application) : AndroidViewModel(app) {
         if (!locked) slot = index
     }
 
-    fun begin(action: Action, entire: Boolean): Boolean {
-        val current = device ?: return false
-        val found = cart ?: return false
+    fun begin(action: Action, entire: Boolean): Selection? {
+        val current = device ?: return null
+        val found = cart ?: return null
         val index = if (entire) ALL else slot
-        if (locked || !found.allows(action, index)) return false
-        picker = Selection(current, found, index, action)
-        return true
+        if (locked || !found.allows(action, index)) return null
+        return Selection(current, found, index, action).also { picker = it }
     }
 
     fun fileChosen(uri: Uri?) {
@@ -195,19 +193,13 @@ class FlashViewModel(private val app: Application) : AndroidViewModel(app) {
                 val targets = parts.map { it.block.chip }.distinct()
                 for (chip in targets) {
                     val installed = cart.chips[chip]
-                    append("Slot ${chip + 1} · ${installed.game?.name ?: installed.title ?: "Unknown"}\n")
+                    append("Slot ${chip + 1} · ${installed.gameName ?: "Unknown"}\n")
                 }
                 append("\n")
                 if (parts.any { it.block.protected }) {
                     append("The chip reports sector protection. The app will attempt erasure and verify those sectors before programming.\n\n")
                 }
-                require(!name.endsWith(".ngf", true)) { "Use Restore Save to open an NGF file." }
-                if (bytes[35].toInt() !in listOf(0, 16) || bytes[30].toInt() != 0x20) {
-                    require(name.substringAfterLast('.').lowercase() in setOf("ngp", "ngc", "ngpc", "bin", "npc")) {
-                        "Unrecognized Neo Geo Pocket ROM. Check the file and its extension."
-                    }
-                    append("Unrecognized ROM header. Check the file before flashing.\n\n")
-                }
+                romInputWarning(name, bytes)?.let { append("$it\n\n") }
                 if (bytes.size < cart.capacity(selected.slot)) {
                     append("The ROM is smaller than the destination. It may not play correctly.\n\n")
                 }

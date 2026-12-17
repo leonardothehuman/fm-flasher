@@ -1,22 +1,22 @@
 package com.leonardothehuman.flashmasta_flasher
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(SystemBarStyle.light(0, 0), SystemBarStyle.light(0, 0))
+        enableEdgeToEdge()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 while (true) {
@@ -40,11 +40,23 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xff0067b8), surface = Color.White)) {
+            FlashMastaTheme {
                 FlashMasta(model)
             }
         }
     }
+}
+
+@Composable
+internal fun FlashMastaTheme(content: @Composable () -> Unit) {
+    val dark = isSystemInDarkTheme()
+    val context = LocalContext.current
+    val colors = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else {
+        if (dark) darkColorScheme() else lightColorScheme()
+    }
+    MaterialTheme(colorScheme = colors, content = content)
 }
 
 @Composable
@@ -61,9 +73,9 @@ private fun FlashMasta(model: FlashViewModel) {
     )
     var spanning by remember(model.device, model.cart) { mutableStateOf<Action?>(null) }
     fun choose(action: Action, entire: Boolean) {
-        if (!model.begin(action, entire)) return
+        val selection = model.begin(action, entire) ?: return
         try {
-            if (action.backup) create.launch(if (action.save) "save_backup.ngf" else "backup.ngp")
+            if (action.backup) create.launch(selection.cart.backupFileName(action, selection.slot))
             else open.launch(arrayOf("*/*"))
         } catch (_: android.content.ActivityNotFoundException) {
             model.fileChosen(null)
@@ -71,7 +83,7 @@ private fun FlashMasta(model: FlashViewModel) {
         }
     }
 
-    DesktopWindow(model) { action ->
+    FlashMastaScreen(model) { action ->
         if (model.slot != ALL && model.cart?.spansSlots == true &&
             (action == Action.BACKUP || action == Action.VERIFY)
         ) spanning = action else choose(action, false)
@@ -84,7 +96,6 @@ private fun FlashMasta(model: FlashViewModel) {
             text = { Text("The installed game uses both slots. Select the data to include.") },
             confirmButton = { TextButton(onClick = { spanning = null; choose(action, true) }) { Text("Entire cartridge") } },
             dismissButton = { TextButton(onClick = { spanning = null; choose(action, false) }) { Text("Selected slot") } },
-            shape = RoundedCornerShape(6.dp)
         )
     }
     model.confirmation?.let { request ->
@@ -96,7 +107,6 @@ private fun FlashMasta(model: FlashViewModel) {
                 Text(if (request.selection.slot == ALL) "Write to cartridge" else "Write to ${request.selection.target}")
             } },
             dismissButton = { TextButton(onClick = model::dismiss) { Text("Cancel") } },
-            shape = RoundedCornerShape(6.dp)
         )
     }
     model.message?.let { message ->
@@ -105,7 +115,6 @@ private fun FlashMasta(model: FlashViewModel) {
             title = { Text("Flash Masta") },
             text = { Text(message) },
             confirmButton = { TextButton(onClick = model::dismiss) { Text("OK") } },
-            shape = RoundedCornerShape(6.dp)
         )
     }
     if (model.busy) {
@@ -127,7 +136,6 @@ private fun FlashMasta(model: FlashViewModel) {
                     Text(if (model.cancelled) "Finishing sector…" else "Cancel")
                 }
             },
-            shape = RoundedCornerShape(6.dp)
         )
     }
 }

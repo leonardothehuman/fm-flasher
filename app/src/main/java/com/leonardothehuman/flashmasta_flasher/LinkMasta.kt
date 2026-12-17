@@ -71,7 +71,8 @@ class LinkMasta(private val port: PacketPort) {
             val title = String(header, 36, 12, Charsets.US_ASCII)
                 .substringBefore('\u0000').trim().takeIf { it.isNotEmpty() && it.all { c -> c in ' '..'~' } }
             val hex = header.joinToString("") { "%02X".format(it) }
-            chips += Chip(manufacturer, id, factory, blocks, hex, title, catalog[hex.substring(56, 72)])
+            chips += Chip(manufacturer, id, factory, blocks, hex, title, catalog[hex.substring(56, 72)],
+                isColor = header[35].toInt() == 0x10)
         }
         if (chips.isEmpty()) return null
         // USB 20A0:4256 includes the flash cartridge. The external Link Masta

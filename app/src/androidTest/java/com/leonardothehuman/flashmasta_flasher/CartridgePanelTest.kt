@@ -6,8 +6,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -19,8 +22,41 @@ class CartridgePanelTest {
     @get:Rule val ui = createComposeRule()
 
     private fun chip(index: Int) = Chip(
-        0x98, 0x2f, 0x85, layout(index, 0x2f), "", "TEST", Game("Game ${index + 1}", 2097152)
+        0x98, 0x2f, 0x85, layout(index, 0x2f), "", "TEST", Game("Game ${index + 1}", 2097152), isColor = true
     )
+
+    @Test fun refreshAndDrawerUseTheSameCartridgeActions() {
+        val cart = Cartridge(listOf(chip(0), chip(1)), true)
+        var refreshed = false
+        var action: Action? = null
+        ui.setContent {
+            FlashMastaTheme {
+                CartridgeScaffold(cart, 1, false, { refreshed = true }, { action = it }) {}
+            }
+        }
+        ui.onNodeWithText("Flash Masta").assertIsDisplayed()
+        ui.onNodeWithContentDescription("Refresh").performClick()
+        ui.runOnIdle { assertEquals(true, refreshed) }
+        ui.onNodeWithContentDescription("Open cartridge menu").performClick()
+        ui.onNodeWithText("Slot 2").assertIsDisplayed()
+        for (entry in Action.entries) {
+            val item = ui.onNodeWithText(entry.label)
+            if (entry == Action.BACKUP_SAVE) item.assertIsNotEnabled() else item.assertIsEnabled()
+        }
+        ui.onNodeWithText("Flash ROM").performScrollTo().performClick()
+        ui.runOnIdle { assertEquals(Action.FLASH, action) }
+        ui.onNodeWithText("Flash ROM").assertIsNotDisplayed()
+    }
+
+    @Test fun drawerDisablesActionsWhenDisconnected() {
+        ui.setContent {
+            FlashMastaTheme {
+                CartridgeScaffold(null, ALL, false, {}, {}) {}
+            }
+        }
+        ui.onNodeWithContentDescription("Open cartridge menu").performClick()
+        for (entry in Action.entries) ui.onNodeWithText(entry.label).assertIsNotEnabled()
+    }
 
     @Test fun selectSecondSlotAndRequestFlash() {
         val cart = Cartridge(listOf(chip(0), chip(1)), true)

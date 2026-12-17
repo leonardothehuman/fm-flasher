@@ -199,7 +199,51 @@ class CartridgeTest {
         assertEquals(game, found.chips[0].game)
         assertEquals("BASEBALL1.10", found.chips[0].title)
         assertTrue(found.spansSlots)
+        assertEquals("Baseball Stars.ngp", found.backupFileName(Action.BACKUP, ALL))
+        assertEquals("Baseball Stars - Slot 2.ngp", found.backupFileName(Action.BACKUP, 1))
         assertNull(LinkMasta(FakePort(0)).inspect(false, emptyMap()))
+    }
+
+    @Test fun colorBackupCanBeFlashedAndVerifiedOnAnotherSlot() {
+        byteArrayOf(0x45, 0, 0x20, 0, 0x25, 0, 7, 0x10).copyInto(port.memory[1], 28)
+        "BASEBALL".toByteArray().copyInto(port.memory[1], 36)
+        val found = link.inspect(true, mapOf("4500200025000710" to Game("Baseball Stars Color", 524288)))!!
+        val name = found.backupFileName(Action.BACKUP, 1)
+        assertEquals("Baseball Stars Color.ngc", name)
+        assertEquals(name, found.backupFileName(Action.BACKUP, ALL))
+        val rom = link.backup(found, Action.BACKUP, 1, ignoreProgress)
+        assertNull(romInputWarning(name, rom))
+        link.transfer(found, Action.FLASH, found.prepare(Action.FLASH, 0, rom), ignoreProgress)
+        link.transfer(found, Action.VERIFY, found.prepare(Action.VERIFY, 0, rom), ignoreProgress)
+        assertArrayEquals(port.memory[1], port.memory[0])
+    }
+
+    @Test fun acceptsColorExtensionRegardlessOfCaseForNonstandardHeaders() {
+        for (name in listOf("game.ngc", "Game.NGC", "Game.NgC")) {
+            assertNotNull(romInputWarning(name, ByteArray(64)))
+        }
+        assertThrows(IllegalArgumentException::class.java) { romInputWarning("game.ngf", ByteArray(64)) }
+    }
+
+    @Test fun internalNamesAreSafeForFilesAndSaveDataKeepsNgf() {
+        val officialPort = FakePort(1, 0)
+        "GAME: A/B".toByteArray().copyInto(officialPort.memory[0], 36)
+        officialPort.memory[0][35] = 0x10
+        val official = LinkMasta(officialPort).inspect(false, emptyMap())!!
+        assertEquals("GAME_ A_B.ngc", official.backupFileName(Action.BACKUP, ALL))
+        assertEquals("GAME_ A_B.ngf", official.backupFileName(Action.BACKUP_SAVE, ALL))
+    }
+
+    @Test fun namesRespectSelectedSlotAndFullCartridge() {
+        assertEquals("Slot 2.ngp", cart.backupFileName(Action.BACKUP, 1))
+        assertEquals("Cartridge.ngp", cart.backupFileName(Action.BACKUP, ALL))
+        "MONO".toByteArray().copyInto(port.memory[0], 36)
+        "COLOR".toByteArray().copyInto(port.memory[1], 36)
+        port.memory[1][35] = 0x10
+        val found = link.inspect(true, emptyMap())!!
+        assertEquals("MONO.ngp", found.backupFileName(Action.BACKUP, 0))
+        assertEquals("COLOR.ngc", found.backupFileName(Action.BACKUP, 1))
+        assertEquals("MONO + COLOR.ngp", found.backupFileName(Action.BACKUP, ALL))
     }
 
     @Test fun secondSlotFlashAndVerifyRespectPartialLength() {

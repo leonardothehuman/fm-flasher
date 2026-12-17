@@ -21,10 +21,11 @@ fun layout(chip: Int, id: Int): List<Block> {
 
 data class Chip(
     val manufacturer: Int, val id: Int, val factory: Int, val blocks: List<Block>,
-    val header: String, val title: String?, val game: Game?
+    val header: String, val title: String?, val game: Game?, val isColor: Boolean
 ) {
     val size = blocks.sumOf { it.size }
     val bypass = factory == 0x83 || factory == 0x85
+    val gameName = game?.name?.takeIf { it.isNotBlank() } ?: title?.takeIf { it.isNotBlank() }
 }
 
 enum class Action(val label: String, val save: Boolean = false, val writes: Boolean = false) {
@@ -46,6 +47,28 @@ data class Cartridge(val chips: List<Chip>, val flash: Boolean) {
     }
 
     fun capacity(slot: Int) = blocks(slot).sumOf { it.size }
+
+    fun backupFileName(action: Action, slot: Int): String {
+        require(action.backup)
+        // A game spanning both chips has only one ROM header, on chip 1.
+        val games = when {
+            spansSlots || !flash -> listOf(chips.first())
+            slot == ALL -> chips
+            else -> listOf(chips[slot])
+        }
+        val name = games.mapNotNull { it.gameName }.distinct().joinToString(" + ")
+            .replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_")
+            .take(100).trim { it.isWhitespace() || it == '.' }
+            .ifBlank { if (slot == ALL) "Cartridge" else "Slot ${slot + 1}" }
+        val suffix = if (spansSlots && slot != ALL) " - Slot ${slot + 1}" else ""
+        val first = games.firstOrNull { it.gameName != null } ?: games.first()
+        val extension = when {
+            action.save -> "ngf"
+            first.isColor -> "ngc"
+            else -> "ngp"
+        }
+        return "$name$suffix.$extension"
+    }
 
     fun allows(action: Action, slot: Int) = when (action) {
         // Desktop ROM flashing checks the cartridge type, not the save-sector map.
@@ -71,6 +94,18 @@ private const val NGF_VERSION = 0x53
 private const val NGF_BASE = 0x200000
 private const val NGF_STRIDE = 0x600000
 const val MAX_INPUT = 0x400000 + 8 + 70 * 8
+
+internal fun romInputWarning(name: String, bytes: ByteArray): String? {
+    val extension = name.substringAfterLast('.', "").lowercase()
+    require(extension != "ngf") { "Use Restore Save to open an NGF file." }
+    if (bytes.size >= 64 && bytes[35].toInt() in listOf(0, 0x10) && bytes[30].toInt() == 0x20) {
+        return null
+    }
+    require(extension in setOf("ngp", "ngc", "ngpc", "bin", "npc")) {
+        "Unrecognized Neo Geo Pocket ROM. Check the file and its extension."
+    }
+    return "Unrecognized ROM header. Check the file before flashing."
+}
 
 // NGF addresses are relative to the first selected chip, even for slot 2.
 private fun Block.ngfAddress(slot: Int) =

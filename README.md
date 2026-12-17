@@ -4,17 +4,18 @@ Aplicativo para Neo Geo Pocket e Neo Geo Pocket Color. Requer Android 11 ou post
 
 ## Primeiro uso
 
-1. Conecte o dispositivo USB e autorize o acesso no Android. Use **Refresh** se precisar repetir a detecção.
+1. Conecte o dispositivo USB e autorize o acesso no Android. Toque na seta circular da barra superior se precisar repetir a detecção.
 2. Confira a versão do firmware, o número de slots e as capacidades em **Cartridge Info**. Um slot de 16 Mib comporta 2 MiB.
 3. Antes da primeira gravação, use **Backup Entire Cartridge**. Em **Verify Entire Cartridge**, escolha o arquivo gerado para comparar a cópia com o cartucho.
-4. Abra **Cartridge Info** e selecione o slot desejado. Use **Flash Game Data** ou **Cartridge → Flash ROM** e escolha uma ROM descompactada. Confira na confirmação os slots afetados e os jogos instalados. Se o arquivo exceder o slot, o app oferece gravar a partir do primeiro chip. Cancele se quiser preservar algum dos jogos listados.
+4. Abra **Cartridge Info** e selecione o slot desejado. Use **Flash Game Data** ou abra o painel lateral pelo ícone de três linhas e toque em **Flash ROM**. Escolha uma ROM descompactada. Confira na confirmação os slots afetados e os jogos instalados. Se o arquivo exceder o slot, o app oferece gravar a partir do primeiro chip. Cancele se quiser preservar algum dos jogos listados.
 5. Deixe o app aberto e o USB conectado até a mensagem final. Cada setor é relido e comparado após a gravação. Para verificar novamente, use **Verify Game Data** com a mesma ROM.
 
 **Cancel** termina o setor em andamento. Não desfaz setores já gravados. Se a operação for interrompida, o jogo pode ficar incompleto. Um backup de ROM contém os dados de todos os setores selecionados, inclusive os saves armazenados nesses setores.
 
 ## ROMs e saves
 
-- O seletor de arquivos do Android abre ROMs binárias, incluindo `.ngp`, `.ngc` e `.ngpc`. O backup usa `.ngp`. A comparação considera os bytes presentes no arquivo. A gravação apaga somente os setores alcançados pela ROM e preenche o restante do último setor com `FF`.
+- O seletor de arquivos do Android abre ROMs binárias, incluindo `.ngp`, `.ngc` e `.ngpc`. A comparação considera os bytes presentes no arquivo. A gravação apaga somente os setores alcançados pela ROM e preenche o restante do último setor com `FF`.
+- O nome sugerido para o backup vem do catálogo ou do título interno do jogo. A extensão é `.ngc` para Neo Geo Pocket Color, `.ngp` para Neo Geo Pocket e `.ngf` para saves. Se o cartucho inteiro contiver dois jogos independentes, o nome inclui os dois títulos e usa a extensão do primeiro jogo identificado. Você pode editar o nome antes de salvar.
 - Como no desktop, **Backup Save Data** está disponível em cartuchos oficiais com setores desprotegidos. O Flash Masta não indica quais setores contêm o save. Use o backup da ROM para preservar tudo.
 - **Restore Save Data** e **Verify Save Data** usam NGF versão `0x53`. Confira se o save corresponde ao jogo e ao destino. O formato não identifica o jogo. A restauração preserva os bytes fora dos intervalos do NGF e recusa setores protegidos.
 - A gravação de ROM é desativada para cartuchos oficiais. O catálogo pode exibir **Unknown** para jogos sem correspondência. O nome interno aparece em **Cartridge Name** quando legível.
