@@ -83,7 +83,10 @@ internal fun CartridgeScaffold(
         drawerState = drawer,
         gesturesEnabled = !locked,
         drawerContent = {
-            ModalDrawerSheet(drawerState = drawer) {
+            ModalDrawerSheet(
+                drawerState = drawer,
+                windowInsets = WindowInsets.safeDrawing
+            ) {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 16.dp)) {
                     Text("Cartridge", Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                         style = MaterialTheme.typography.headlineSmall)
@@ -138,9 +141,13 @@ internal fun CartridgeScaffold(
         }
     ) {
         Scaffold(
+            contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
                 TopAppBar(
                     title = { Text(stringResource(R.string.app_name)) },
+                    windowInsets = WindowInsets.safeDrawing.only(
+                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal
+                    ),
                     navigationIcon = {
                         IconButton(onClick = { scope.launch { drawer.open() } }, enabled = !locked) {
                             Icon(painterResource(R.drawable.ic_menu), "Open cartridge menu")

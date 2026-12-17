@@ -21,7 +21,7 @@ android {
         applicationId = "com.heavyplume.fmflasher"
         minSdk = 30
         targetSdk = 37
-        versionCode = 10
+        versionCode = 13
         versionName = "1.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -29,8 +29,11 @@ android {
 
     buildTypes {
         release {
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
             optimization {
-                enable = false
+                enable = true
             }
         }
     }

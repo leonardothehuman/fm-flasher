@@ -1,6 +1,6 @@
 # Publicação do FM Flasher no Google Play
 
-Pacote preparado para `com.heavyplume.fmflasher`, versão `1.8` (`versionCode 10`). A ficha principal está em inglês dos EUA para acompanhar o idioma da interface. A categoria sugerida é **Tools**. O e-mail de suporte fornecido para a ficha é `heavyplymesupport@gmail.com`.
+Pacote preparado para `com.heavyplume.fmflasher`, versão `1.8` (`versionCode 12`). A ficha principal está em inglês dos EUA para acompanhar o idioma da interface. A categoria sugerida é **Tools**. O e-mail de suporte fornecido para a ficha é `heavyplymesupport@gmail.com`.
 
 ## Ficha da loja
 
@@ -28,3 +28,7 @@ As capturas foram renderizadas a partir da interface Compose do app em um Androi
 6. Conclua a verificação da conta e as declarações adicionais exibidas pelo Console. Defina países, preço e público conforme a publicação pretendida. Ao distribuir o binário, publique a revisão correspondente do código-fonte Android e indique onde encontrá-la junto ao download. Registre a origem do port e mantenha os créditos. Consulte os [avisos do projeto](../NOTICE.md) e a [seção 6 da GPLv3](../LICENSE.txt).
 
 O release do projeto tem `minSdk 30`, `targetSdk 37` e exige USB Host. O alvo supera o mínimo de API 36 publicado para novos apps Android. Os segmentos carregáveis das bibliotecas nativas do bundle foram verificados com alinhamento de 16 KB. Consulte [os requisitos de API do Google Play](https://support.google.com/googleplay/android-developer/answer/11926878) e [a documentação de páginas de 16 KB](https://developer.android.com/guide/practices/page-sizes).
+
+O build de release usa R8 para reduzir, otimizar e ofuscar o DEX. Arquive o `app/build/outputs/mapping/release/mapping.txt` de cada versão distribuída junto ao bundle correspondente para interpretar os relatórios de falha. Consulte a [documentação de otimização DEX do Google Play](https://developer.android.com/google/play/vitals/code-optimization).
+
+O release usa `ndk.debugSymbolLevel = "SYMBOL_TABLE"` para incluir no AAB os símbolos nativos disponíveis. A biblioteca `libandroidx.graphics.path.so`, fornecida pelo AndroidX, já vem sem a tabela completa de símbolos. Para esse binário, o Gradle não consegue recuperar os símbolos removidos e o Play Console pode continuar exibindo o aviso. Para simbolicar falhas nessa biblioteca, são necessários os símbolos do mesmo binário distribuído. Consulte a [documentação de símbolos nativos do Android](https://developer.android.com/build/include-native-symbols).
