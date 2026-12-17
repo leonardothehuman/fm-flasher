@@ -6,6 +6,7 @@ import android.content.Intent
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
 import android.net.Uri
+import android.os.PowerManager
 import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,8 +24,23 @@ data class Selection(val device: UsbDevice, val cart: Cartridge, val slot: Int, 
 
 data class Confirmation(val selection: Selection, val parts: List<Part>, val description: String)
 
+// The timeout is a safeguard for a stalled USB device or document provider.
+private const val TRANSFER_TIMEOUT_MS = 30 * 60 * 1000L
+
+internal suspend fun <T> PowerManager.WakeLock.duringTransfer(work: () -> T): T =
+    withContext(Dispatchers.IO) {
+        acquire(TRANSFER_TIMEOUT_MS)
+        try {
+            work()
+        } finally {
+            if (isHeld) release()
+        }
+    }
+
 class FlashViewModel(private val app: Application) : AndroidViewModel(app) {
     private val usb = app.getSystemService(UsbManager::class.java)
+    private val transferLock = app.getSystemService(PowerManager::class.java)
+        .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FlashMasta:Transfer")
     private val catalog by lazy {
         buildMap {
             app.assets.open("games.tsv").bufferedReader().useLines { lines ->
@@ -156,7 +172,7 @@ class FlashViewModel(private val app: Application) : AndroidViewModel(app) {
         operation = "Reading file…"
         viewModelScope.launch {
             try {
-                val prepared = withContext(Dispatchers.IO) { prepareFile(selection, uri) }
+                val prepared = transferLock.duringTransfer { prepareFile(selection, uri) }
                 operation = ""
                 if (selection.action.writes) confirmation = prepared
                 else execute(selection, prepared.parts, null)
@@ -232,7 +248,7 @@ class FlashViewModel(private val app: Application) : AndroidViewModel(app) {
         progress = 0
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO) {
+                transferLock.duringTransfer {
                     val update: Progress = { done, total ->
                         if (cancelled && done < total) error("Operation cancelled.")
                         progress = done * 100 / total

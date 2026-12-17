@@ -8,7 +8,7 @@ Aplicativo para Neo Geo Pocket e Neo Geo Pocket Color. Requer Android 11 ou post
 2. Confira a versão do firmware, o número de slots e as capacidades em **Cartridge Info**. Um slot de 16 Mib comporta 2 MiB.
 3. Antes da primeira gravação, use **Backup Entire Cartridge**. Em **Verify Entire Cartridge**, escolha o arquivo gerado para comparar a cópia com o cartucho.
 4. Abra **Cartridge Info** e selecione o slot desejado. Use **Flash Game Data** ou abra o painel lateral pelo ícone de três linhas e toque em **Flash ROM**. Escolha uma ROM descompactada. Confira na confirmação os slots afetados e os jogos instalados. Se o arquivo exceder o slot, o app oferece gravar a partir do primeiro chip. Cancele se quiser preservar algum dos jogos listados.
-5. Deixe o app aberto e o USB conectado até a mensagem final. Cada setor é relido e comparado após a gravação. Para verificar novamente, use **Verify Game Data** com a mesma ROM.
+5. Deixe o app aberto e o USB conectado até a mensagem final. A tela permanece ligada durante a leitura, a gravação e a verificação enquanto o app estiver visível. Cada setor é relido e comparado após a gravação. Para verificar novamente, use **Verify Game Data** com a mesma ROM.
 
 **Cancel** termina o setor em andamento. Não desfaz setores já gravados. Se a operação for interrompida, o jogo pode ficar incompleto. Um backup de ROM contém os dados de todos os setores selecionados, inclusive os saves armazenados nesses setores.
 
@@ -23,6 +23,8 @@ Aplicativo para Neo Geo Pocket e Neo Geo Pocket Color. Requer Android 11 ou post
 - A partir da versão 1.2, a gravação da ROM no Flash Masta começa em `0x0` do chip selecionado, inclusive quando o chip indica proteção, como em `restore_cartridge_game_data` do desktop. Para setores sinalizados, o app confere se todos os bytes ficaram em `FF` após o apagamento. Se essa conferência falhar, interrompe a operação antes de programar o setor. Os setores anteriores já podem ter sido alterados.
 
 ## Desenvolvimento
+
+O app usa a permissão `WAKE_LOCK` para manter a CPU ativa durante a leitura do arquivo e a transferência de dados. O bloqueio é liberado ao concluir cada etapa, inclusive em caso de cancelamento ou erro. Há um limite de segurança de 30 minutos por etapa para a CPU. A detecção automática de cartuchos não adquire o bloqueio.
 
 Abra esta pasta no Android Studio com o SDK 37 ou use o wrapper no PowerShell.
 

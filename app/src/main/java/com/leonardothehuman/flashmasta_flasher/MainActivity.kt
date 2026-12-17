@@ -2,6 +2,8 @@ package com.leonardothehuman.flashmasta_flasher
 
 import android.os.Build
 import android.os.Bundle
+import android.view.Window
+import android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,8 +18,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -41,6 +43,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             FlashMastaTheme {
+                if (model.busy) KeepScreenOn(window)
                 FlashMasta(model)
             }
         }
@@ -60,12 +63,18 @@ internal fun FlashMastaTheme(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun FlashMasta(model: FlashViewModel) {
-    val view = LocalView.current
-    DisposableEffect(model.busy) {
-        view.keepScreenOn = model.busy
-        onDispose { view.keepScreenOn = false }
+internal fun KeepScreenOn(window: Window) {
+    DisposableEffect(window) {
+        val alreadyOn = window.attributes.flags and FLAG_KEEP_SCREEN_ON != 0
+        if (!alreadyOn) window.addFlags(FLAG_KEEP_SCREEN_ON)
+        onDispose {
+            if (!alreadyOn) window.clearFlags(FLAG_KEEP_SCREEN_ON)
+        }
     }
+}
+
+@Composable
+private fun FlashMasta(model: FlashViewModel) {
     BackHandler(model.busy) {}
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument(), model::fileChosen)
     val create = rememberLauncherForActivityResult(
@@ -119,6 +128,7 @@ private fun FlashMasta(model: FlashViewModel) {
     }
     if (model.busy) {
         AlertDialog(
+            modifier = Modifier.keepScreenOn(),
             onDismissRequest = {},
             title = { Text(model.operation) },
             text = {
